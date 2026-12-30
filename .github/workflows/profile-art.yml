@@ -5,7 +5,7 @@ on:
     paths: ['scripts/build.mjs', '.github/workflows/profile-art.yml']
   workflow_dispatch:
   schedule:
-    - cron: '23 4 * * 1'
+    - cron: '23 4,16 * * *'
 permissions:
   contents: write
 jobs:
