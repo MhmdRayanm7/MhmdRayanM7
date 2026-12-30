@@ -175,7 +175,7 @@ function architecture(c){
  }
  return rule(c,261)+
  txt(48,331,'Schedlane',44,c.ink,650,'start',-1.9)+
- txt(48,372,'I built a booking app that keeps two people from reserving the same time slot.',22,c.body,400,'start',-.36)+
+ txt(48,372,'A multi-tenant scheduling platform for managing staff availability and bookings.',22,c.body,400,'start',-.36)+
  makeNode(130,483,'react','React','Booking form',-.4)+makeNode(500,483,'typescript','TypeScript','Fastify API',.43)+makeNode(870,483,'postgresql','PostgreSQL','Bookings & outbox',1.32)+
  pair(200,430,483,'Book a slot','Confirmation',0,2.7)+pair(570,800,483,'Save booking','Commit',.9,1.8)+
  arrow('M487 723V661Q487 639 509 639H836Q857 639 857 618V609',857,609,-90,2.4)+
