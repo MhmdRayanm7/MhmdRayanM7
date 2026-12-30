@@ -56,7 +56,7 @@ if(update){
 }
 const H=1648;
 const themes={
- dark:{bg:'#171717',ink:'#dedede',body:'#bcbcbc',mid:'#999999',rim:'#454545',low:'#303030',tile:'#222222',shine:'#eee',shade:'#101010',grid:'#929292',wire:'#838383'},
+ dark:{bg:'#0d1117',ink:'#d6dee7',body:'#b3bfcc',mid:'#93a2b3',rim:'#354354',low:'#202b38',tile:'#151d27',shine:'#e0edff',shade:'#080c12',grid:'#667e98',wire:'#778ea7'},
  light:{bg:'#f2f2f2',ink:'#303030',body:'#494949',mid:'#626262',rim:'#c6c6c6',low:'#dfdfdf',tile:'#eeeeee',shine:'#fafafa',shade:'#333',grid:'#797979',wire:'#777777'}
 };
 const rect=(x,y,w,h,fill,rx=0,attr='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${rx}" ${attr}/>`;
@@ -142,8 +142,12 @@ function backdrop(c){
   <mask id="meshFade">${rect(0,0,1000,1000,'url(#mesh)')}</mask>
   <mask id="softEdge">${rect(26,959,948,270,'url(#fade)')}</mask>
   </defs><style>${css}</style>`;
- return defs+rect(0,0,1000,H,c.bg,20)+halo(520,-18,710,230,.075)+
- `<g class="shine">${halo(509,109,445,144,.062)}</g><g mask="url(#meshFade)">${rect(16,16,968,900,'url(#grid)')}</g>`+
+ const lighting=halo(520,-18,710,230,.075)+`<g class="shine">${halo(509,109,445,144,.062)}</g><g mask="url(#meshFade)">${rect(16,16,968,900,'url(#grid)')}</g>`;
+ const darkLighting=`<defs>${gradient('topFade',[[0,'white',0],[.035,'white',.55],[.095,'white']])}
+ <mask id="topBlend" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="920">${rect(0,0,1000,920,'url(#topFade)')}</mask>
+ <mask id="sideBlend" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="920">${rect(0,0,1000,920,'url(#fade)')}</mask></defs>
+ <g mask="url(#topBlend)"><g mask="url(#sideBlend)">${lighting}</g></g>`;
+ return defs+rect(0,0,1000,H,c.bg,c===themes.dark?0:20)+(c===themes.dark?darkLighting:lighting)+
  path('M22 53H978 M22 135H978',c.mid,.8,'opacity=".38"')+path('M24 73H976',c.mid,.8,'opacity=".28" stroke-dasharray="2 4"')+
  [48,952].map(x=>plus(x,53,c)+plus(x,135,c)).join('')+lettering(c)+
  txt(48,211,'I\u2019m a full-stack software engineer focused on backend development and DevOps.',23,c.body,450,'start',-.5);
@@ -198,7 +202,7 @@ function calendar(c){
  const total=sum(rows).toLocaleString('en-US');
  const n=Math.max(...rows.map(row=>row.length)), pitch=848/n;
  const width=+(pitch-3).toFixed(2);
- const colors=c===themes.dark?['#2c2c2c','#535353','#7c7c7c','#acacac','#d6d6d6']:['#dedede','#bbbbbb','#939393','#656565','#393939'];
+ const colors=c===themes.dark?['#1b2531','#354e68','#56799b','#83a5c4','#bad4e9']:['#dedede','#bbbbbb','#939393','#656565','#393939'];
  const first=new Date(summary.start+'T00:00:00Z');
  const origin=first.getTime()-first.getUTCDay()*86400000;
  let grid='',months='',labels='',legend='',previous=-1;
@@ -267,4 +271,4 @@ const card=`<a href="${repo}">${picture('profile',description,100)}</a>`;
 const nav=links.map(([name,label,url])=>`<a href="${url}">${picture(name,label,19)}</a>`).join('');
 writeFileSync('README.md',`<div align="center">\n${card}<br>\n${nav}\n</div>\n`);
 writeFileSync('preview.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mohammed Rayan</title>
-<style>:root{color-scheme:light dark}body{margin:0 auto;padding:1.5vw;max-width:960px;background:#171717}main{text-align:center;font-size:0}a:hover img{opacity:.85}@media(prefers-color-scheme:light){body{background:#f2f2f2}}</style><main>${card}<br>${nav}</main></html>`);
+<style>:root{color-scheme:light dark}body{margin:0 auto;padding:1.5vw;max-width:960px;background:${themes.dark.bg}}main{text-align:center;font-size:0}a:hover img{opacity:.85}@media(prefers-color-scheme:light){body{background:#f2f2f2}}</style><main>${card}<br>${nav}</main></html>`);
