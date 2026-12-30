@@ -81,11 +81,9 @@ const css=`
   .pulse{stroke-dasharray:13 107;animation:flow 18s linear infinite}
   @keyframes flow{0%{stroke-dashoffset:14;opacity:0}1%{opacity:1}10%{stroke-dashoffset:-98;opacity:1}11%,100%{stroke-dashoffset:-106;opacity:0}}
   .relay{animation:relay 18s ease-in-out infinite;opacity:0}
-  @keyframes relay{0%,21%,100%{opacity:0}7%{opacity:.22}}
+  @keyframes relay{0%,21%,100%{opacity:0}8%{opacity:.085}}
   .beam{animation:beam 18s linear infinite;stroke-dasharray:7 93;opacity:0}
   @keyframes beam{0%{stroke-dashoffset:8;opacity:0}4%,24%{opacity:.88}30%,100%{stroke-dashoffset:-92;opacity:0}}
-  .bloom{animation:bloom 18s linear infinite}
-  @keyframes bloom{0%{transform:translateX(-160px);opacity:0}9%,65%{opacity:.25}78%,100%{transform:translateX(1100px);opacity:0}}
   .wave{animation:wave 26s ease-in-out infinite;opacity:0}
   @keyframes wave{0%,13%,100%{opacity:0}2.7%{opacity:.8}6%{opacity:.26}}
   .scan{animation:scan 26s linear infinite}
@@ -94,7 +92,7 @@ const css=`
   @keyframes slip{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--shift),0,0)}}
   .shine{animation:drift 24s ease-in-out infinite alternate}
   @keyframes drift{from{transform:translateX(-210px);opacity:.38}to{transform:translateX(230px);opacity:.87}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep,.pulse,.wave,.beam,.relay,.bloom,.scan,.anchors{opacity:0}.material{opacity:.95}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep,.pulse,.wave,.beam,.relay,.scan,.anchors{opacity:0}.material{opacity:.95}}
 `;
 // Closed custom outlines. Counters are punched out with the even-odd fill rule.
 const letters={
@@ -124,25 +122,28 @@ function lettering(c){
  }
  const scale=904/(x-10);
  return `<g transform="translate(48 53) scale(${scale})"><defs><mask id="mark" maskUnits="userSpaceOnUse" x="-2" y="-5" width="950" height="120"><g fill="white">${shapes}</g></mask></defs>
- ${guides}<g class="bloom">${halo(0,49,128,96,1)}</g><g fill="url(#hatch)" stroke="${c.mid}" stroke-width="1.1">${shapes}</g>${layer}
- <g mask="url(#mark)"><g class="sweep">${rect(-140,-5,280,120,'url(#glint)')}</g></g></g>`;
+ ${guides}<g mask="url(#falloff)"><g class="sweep"><g transform="skewX(-11)" opacity=".21">${rect(-185,-45,390,200,'url(#glint)')}</g></g></g>
+ <g fill="url(#hatch)" stroke="${c.mid}" stroke-width="1.1">${shapes}</g>${layer}
+ <g mask="url(#mark)"><g class="sweep"><g transform="skewX(-11)">${rect(-111,-5,242,120,'url(#glint)')}</g></g></g></g>`;
 }
 function backdrop(c){
  const defs=`<defs>${symbols}
   ${gradient('silver',[[0,c.ink],[.45,c.ink,.92],[1,c.body,.86]])}
-  ${gradient('glint',[[0,c.ink,0],[.5,c.ink,.96],[1,c.ink,0]],'x2="1" y2=".25"')}
+  ${gradient('glint',[[0,c.ink,0],[.14,c.ink,.024],[.28,c.ink,.11],[.41,c.ink,.28],[.5,c.ink,.34],[.59,c.ink,.28],[.72,c.ink,.11],[.86,c.ink,.024],[1,c.ink,0]],'x2="1" y2="0"')}
+  ${gradient('verticalFade',[[0,'white',0],[.15,'white',.2],[.36,'white',.95],[.59,'white',.95],[.85,'white',.2],[1,'white',0]])}
+  <mask id="falloff" maskUnits="userSpaceOnUse" x="-48" y="-45" width="1030" height="200">${rect(-48,-45,1030,200,'url(#verticalFade)')}</mask>
   ${gradient('rim',[[0,c.mid,.85],[.43,c.rim],[.8,c.rim,.6],[1,c.mid,.72]],'x2=".65" y2="1"')}
   ${gradient('tile',[[0,c.low],[1,c.tile]],'x2=".32" y2="1"')}
   ${gradient('fade',[[0,'white',0],[.095,'white'],[.905,'white'],[1,'white',0]],'x2="1" y2="0"')}
   ${gradient('mesh',[[0,'white',.15],[.12,'white',.95],[.26,'white',.04],[.45,'white',.52],[.65,'white',.24],[.78,'white',0],[1,'white',0]])}
-  <radialGradient id="halo"><stop stop-color="${c.ink}"/><stop offset="1" stop-color="${c.ink}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo"><stop stop-color="${c.ink}"/><stop offset=".28" stop-color="${c.ink}" stop-opacity=".79"/><stop offset=".62" stop-color="${c.ink}" stop-opacity=".24"/><stop offset=".86" stop-color="${c.ink}" stop-opacity=".035"/><stop offset="1" stop-color="${c.ink}" stop-opacity="0"/></radialGradient>
   <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="${c.body}" stroke-width=".9" opacity=".73"/>${rect(0,0,5,5,c.ink,0,'opacity=".15"')}</pattern>
   <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">${path('M0 24V0H24',c.grid,1,'opacity=".18"')}<circle r="1.3" cx="1" cy="1" fill="${c.mid}" opacity=".52"/></pattern>
   <mask id="meshFade">${rect(0,0,1000,1000,'url(#mesh)')}</mask>
   <mask id="softEdge">${rect(26,959,948,270,'url(#fade)')}</mask>
   </defs><style>${css}</style>`;
  return defs+rect(0,0,1000,H,c.bg,20)+halo(520,-18,710,230,.075)+
- `<g class="shine">${halo(509,109,365,118,.13)}</g><g mask="url(#meshFade)">${rect(16,16,968,900,'url(#grid)')}</g>`+
+ `<g class="shine">${halo(509,109,445,144,.062)}</g><g mask="url(#meshFade)">${rect(16,16,968,900,'url(#grid)')}</g>`+
  path('M22 53H978 M22 135H978',c.mid,.8,'opacity=".38"')+path('M24 73H976',c.mid,.8,'opacity=".28" stroke-dasharray="2 4"')+
  [48,952].map(x=>plus(x,53,c)+plus(x,135,c)).join('')+lettering(c)+
  txt(48,211,'I\u2019m a full-stack software engineer focused on backend development and DevOps.',23,c.body,450,'start',-.5);
@@ -152,7 +153,7 @@ function rule(c,y){
 }
 function architecture(c){
  const makeNode=(x,y,id,title,subtitle,phase)=>group(x,y,
-   halo(0,0,116,95,.073)+`<g class="relay" style="animation-delay:${(phase-9)*2}s">${halo(0,0,125,115,1)}</g>`+
+   halo(0,0,133,111,.055)+`<g class="relay" style="animation-delay:${(phase-9)*2}s"><g transform="rotate(-11)">${halo(0,0,163,105,1)}</g></g>`+
    rect(-46,-42,92,92,c.shade,22,'opacity=".11"')+
    rect(-46,-46,92,92,'url(#tile)',22,'stroke="url(#rim)" stroke-width="1.5"')+
    rect(-42,-42,84,84,'none',18,'stroke="'+c.shine+'" stroke-opacity=".055"')+
@@ -225,7 +226,7 @@ function calendar(c){
  legend+=txt(0,0,'Less',15,c.mid,450);
  colors.forEach((v,i)=>{legend+=rect(42+17*i,-12,13,13,v,2.3)});
  legend+=txt(133,0,'More',15,c.mid,450);
- const radar=`<g class="scan">${halo(0,54,57,93,.11)}${path('M0 -4V113',c.ink,1.4,'opacity=".68"')}${rect(-3.5,-7,7,4,c.ink,1)}${rect(-3.5,112,7,4,c.ink,1)}</g>`;
+ const radar=`<g class="scan">${halo(0,54,73,103,.06)}${path('M0 -4V113',c.ink,1.4,'opacity=".68"')}${rect(-3.5,-7,7,4,c.ink,1)}${rect(-3.5,112,7,4,c.ink,1)}</g>`;
  return rule(c,1246)+txt(48,1308,total+' contributions in the last year',24,c.ink,550,'start',-.55)+group(783,1306,legend)+group(106,1368,months+labels+grid+radar);
 }
 function languages(c){
