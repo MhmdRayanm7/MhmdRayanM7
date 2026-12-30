@@ -56,8 +56,8 @@ if(update){
 }
 const H=1648;
 const themes={
- dark:{bg:'#101010',ink:'#f4f4f4',body:'#c1c1c1',mid:'#989898',rim:'#484848',low:'#282828',tile:'#1d1d1d',shine:'#fff',shade:'#000',grid:'#bcbcbc',wire:'#808080'},
- light:{bg:'#fafafa',ink:'#181818',body:'#454545',mid:'#606060',rim:'#bcbcbc',low:'#e4e4e4',tile:'#f7f7f7',shine:'#fff',shade:'#222',grid:'#555555',wire:'#757575'}
+ dark:{bg:'#171717',ink:'#dedede',body:'#bcbcbc',mid:'#999999',rim:'#454545',low:'#303030',tile:'#222222',shine:'#eee',shade:'#101010',grid:'#929292',wire:'#838383'},
+ light:{bg:'#f2f2f2',ink:'#303030',body:'#494949',mid:'#626262',rim:'#c6c6c6',low:'#dfdfdf',tile:'#eeeeee',shine:'#fafafa',shade:'#333',grid:'#797979',wire:'#777777'}
 };
 const rect=(x,y,w,h,fill,rx=0,attr='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${rx}" ${attr}/>`;
 const path=(d,col,w=1,attr='')=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" ${attr}/>`;
@@ -73,7 +73,7 @@ const css=`
   .trace { animation:draw 18s cubic-bezier(.38,0,.2,1) infinite;stroke-dasharray:100 100 }
   @keyframes draw{0%{stroke-dashoffset:100;opacity:0}5%{opacity:1}29%,62%{stroke-dashoffset:0;opacity:.96}87%,100%{stroke-dashoffset:-100;opacity:0}}
   .material{animation:cast 18s ease-in-out infinite}
-  @keyframes cast{0%,8%,100%{opacity:.08;transform:translateY(3px)}29%,64%{opacity:.96;transform:translateY(0)}90%{opacity:.08;transform:translateY(3px)}}
+  @keyframes cast{0%,8%,100%{opacity:.24;transform:translateY(3px)}29%,64%{opacity:.86;transform:translateY(0)}90%{opacity:.24;transform:translateY(3px)}}
   .anchors{animation:attach 18s ease-in-out infinite}
   @keyframes attach{0%,87%,100%{opacity:.72}35%,63%{opacity:.06}}
   .sweep{animation:polish 18s linear infinite}
@@ -83,11 +83,11 @@ const css=`
   .relay{animation:relay 18s ease-in-out infinite;opacity:0}
   @keyframes relay{0%,21%,100%{opacity:0}8%{opacity:.085}}
   .beam{animation:beam 18s linear infinite;stroke-dasharray:7 93;opacity:0}
-  @keyframes beam{0%{stroke-dashoffset:8;opacity:0}4%,24%{opacity:.88}30%,100%{stroke-dashoffset:-92;opacity:0}}
+  @keyframes beam{0%{stroke-dashoffset:8;opacity:0}4%,24%{opacity:.68}30%,100%{stroke-dashoffset:-92;opacity:0}}
   .wave{animation:wave 26s ease-in-out infinite;opacity:0}
-  @keyframes wave{0%,13%,100%{opacity:0}2.7%{opacity:.8}6%{opacity:.26}}
+  @keyframes wave{0%,13%,100%{opacity:0}2.7%{opacity:.57}6%{opacity:.21}}
   .scan{animation:scan 26s linear infinite}
-  @keyframes scan{0%{transform:translateX(-45px);opacity:0}6%,86%{opacity:.82}94%,100%{transform:translateX(907px);opacity:0}}
+  @keyframes scan{0%{transform:translateX(-45px);opacity:0}6%,86%{opacity:.7}94%,100%{transform:translateX(907px);opacity:0}}
   .band{will-change:transform;text-rendering:geometricPrecision;animation:slip var(--duration) linear infinite}
   @keyframes slip{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--shift),0,0)}}
   .shine{animation:drift 24s ease-in-out infinite alternate}
@@ -129,7 +129,7 @@ function lettering(c){
 function backdrop(c){
  const defs=`<defs>${symbols}
   ${gradient('silver',[[0,c.ink],[.45,c.ink,.92],[1,c.body,.86]])}
-  ${gradient('glint',[[0,c.ink,0],[.14,c.ink,.024],[.28,c.ink,.11],[.41,c.ink,.28],[.5,c.ink,.34],[.59,c.ink,.28],[.72,c.ink,.11],[.86,c.ink,.024],[1,c.ink,0]],'x2="1" y2="0"')}
+  ${gradient('glint',[[0,c.ink,0],[.14,c.ink,.024],[.28,c.ink,.11],[.41,c.ink,.205],[.5,c.ink,.25],[.59,c.ink,.205],[.72,c.ink,.11],[.86,c.ink,.024],[1,c.ink,0]],'x2="1" y2="0"')}
   ${gradient('verticalFade',[[0,'white',0],[.15,'white',.2],[.36,'white',.95],[.59,'white',.95],[.85,'white',.2],[1,'white',0]])}
   <mask id="falloff" maskUnits="userSpaceOnUse" x="-48" y="-45" width="1030" height="200">${rect(-48,-45,1030,200,'url(#verticalFade)')}</mask>
   ${gradient('rim',[[0,c.mid,.85],[.43,c.rim],[.8,c.rim,.6],[1,c.mid,.72]],'x2=".65" y2="1"')}
@@ -198,7 +198,7 @@ function calendar(c){
  const total=sum(rows).toLocaleString('en-US');
  const n=Math.max(...rows.map(row=>row.length)), pitch=848/n;
  const width=+(pitch-3).toFixed(2);
- const colors=c===themes.dark?['#252525','#515151','#838383','#b6b6b6','#ededed']:['#e7e7e7','#c2c2c2','#929292','#606060','#202020'];
+ const colors=c===themes.dark?['#2c2c2c','#535353','#7c7c7c','#acacac','#d6d6d6']:['#dedede','#bbbbbb','#939393','#656565','#393939'];
  const first=new Date(summary.start+'T00:00:00Z');
  const origin=first.getTime()-first.getUTCDay()*86400000;
  let grid='',months='',labels='',legend='',previous=-1;
@@ -267,4 +267,4 @@ const card=`<a href="${repo}">${picture('profile',description,100)}</a>`;
 const nav=links.map(([name,label,url])=>`<a href="${url}">${picture(name,label,19)}</a>`).join('');
 writeFileSync('README.md',`<div align="center">\n${card}<br>\n${nav}\n</div>\n`);
 writeFileSync('preview.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mohammed Rayan</title>
-<style>:root{color-scheme:light dark}body{margin:0 auto;padding:1.5vw;max-width:960px;background:#101010}main{text-align:center;font-size:0}a:hover img{opacity:.85}@media(prefers-color-scheme:light){body{background:#fafafa}}</style><main>${card}<br>${nav}</main></html>`);
+<style>:root{color-scheme:light dark}body{margin:0 auto;padding:1.5vw;max-width:960px;background:#171717}main{text-align:center;font-size:0}a:hover img{opacity:.85}@media(prefers-color-scheme:light){body{background:#f2f2f2}}</style><main>${card}<br>${nav}</main></html>`);
